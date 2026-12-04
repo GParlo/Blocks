@@ -565,7 +565,7 @@ tEl.addEventListener('pointerdown',e=>{
 });
 let mvE=null,mvR=0;function moveQ(e){mvE=e;if(!mvR)mvR=requestAnimationFrame(()=>{mvR=0;if(mvE)move(mvE)})}
 function move(e){
-  if(!drag)return;const d=drag,lift=d.touch?d.h+d.g.P*1.2:d.h/2,K=d.touch?1.55:1;
+  if(!drag)return;const d=drag,lift=d.touch?d.h+d.g.P*1.2:d.h/2,K=d.touch?1.4:1;
   const L=Math.max(-d.w/2,Math.min(innerWidth-d.w/2,d.fx+(e.clientX-d.fx)*K-d.w/2)),T=Math.max(-d.h/2,Math.min(innerHeight-d.h/2,d.fy+(e.clientY-d.fy)*K-lift));
   d.el.style.transform=`translate(${L}px,${T}px)`;
   const [r,c]=snap(SH[d.p.s],(T-d.g.y0)/d.g.P,(L-d.g.x0)/d.g.P);
