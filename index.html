@@ -129,6 +129,12 @@ button:focus-visible{outline:3px solid #ffe14d;outline-offset:2px}
 #rot{display:none}
 @media (orientation:landscape) and (max-height:520px){#rot{display:grid;position:fixed;inset:0;z-index:60;place-items:center;align-content:center;gap:14px;background:linear-gradient(160deg,var(--g1),var(--g3));font:20px Bungee,sans-serif;text-align:center}#rot svg{width:64px;height:64px;animation:rotp 1.6s ease-in-out infinite}@keyframes rotp{50%{transform:rotate(-90deg)}}}
 /* iOS home-screen apps with a translucent status bar leave a strip at the bottom: stretch everything over it */
+body.lt .score{color:var(--dk);text-shadow:0 3px 0 #ffffff80,0 0 22px #fff8}
+body.lt .best{color:var(--dk);background:#ffffff59;text-shadow:none}body.lt .best svg{color:#e8a400;filter:none}
+body.lt .ib{color:var(--dk);background:#ffffff66}
+body.lt .pb{background:#00000022}body.lt .pb i{background:linear-gradient(90deg,var(--dk),#ff8a1f)}
+body.lb .combo #clab{color:var(--dk);text-shadow:0 2px 0 #ffffff80}
+body.ls .splash .tap,body.ls .splash .sbest,body.ls #rot{color:var(--dk);text-shadow:0 2px 0 #ffffff80}body.ls #rot svg{stroke:var(--dk)}
 html{background-color:#1f6bff;overflow:hidden}body{min-height:100vh}
 @media (display-mode:standalone){html,body{height:100vh}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
@@ -313,9 +319,11 @@ function renderScore(bump){
   if(on){$('clab').textContent='STREAK';$('cx').textContent='x'+st.combo;cb.classList.toggle('hot',st.combo>=4);cb.style.fontSize=Math.min(30,18+st.combo*1.6)+'px'}
 }
 let curTh=null;
+function inkSet(t){const hx=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)/255),L=c=>{const v=hx(c).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]},mix=(a,b,k)=>'#'+hx(a).map((x,i)=>Math.round((x*(1-k)+hx(b)[i]*k)*255).toString(16).padStart(2,'0')).join(''),lt=c=>1.05/(L(c)+.05)<2.3,cl=document.body.classList;
+  cl.toggle('lt',lt(t.g[0]));cl.toggle('lb',lt(mix(t.g[2],t.g[3],.4)));cl.toggle('ls',lt(mix(t.g[0],t.g[2],.5)));document.body.style.setProperty('--dk',t.tray.slice(0,7))}
 function applyTheme(id){
   const t=THEMES.find(x=>x.id===id)||THEMES[0];if(curTh===t.id)return;curTh=t.id;mStep=Math.ceil(mStep/8)*8;const bs=document.body.style;
-  t.g.forEach((c,i)=>bs.setProperty('--g'+(i+1),c));document.documentElement.style.backgroundColor=t.g[3];bs.setProperty('--tray',t.tray);bs.setProperty('--glow',t.glow);document.body.dataset.th=t.id;
+  t.g.forEach((c,i)=>bs.setProperty('--g'+(i+1),c));document.documentElement.style.backgroundColor=t.g[3];bs.setProperty('--tray',t.tray);bs.setProperty('--glow',t.glow);document.body.dataset.th=t.id;inkSet(t);
   COL.splice(0,8,...t.tiles);
   const fl=$('fl');fl.className=t.ft+(t.dir==='down'?' down':'');fl.style.setProperty('--fc',t.fc);
   fl.style.setProperty('--mk',MK[t.ft]?`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='${MK[t.ft]}'/></svg>`)}")`:'none');
