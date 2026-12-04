@@ -135,6 +135,10 @@ body.lt .ib{color:var(--dk);background:#ffffff66}
 body.lt .pb{background:#00000022}body.lt .pb i{background:linear-gradient(90deg,var(--dk),#ff8a1f)}
 body.lb .combo #clab{color:var(--dk);text-shadow:0 2px 0 #ffffff80}
 body.ls .splash .tap,body.ls .splash .sbest,body.ls #rot{color:var(--dk);text-shadow:0 2px 0 #ffffff80}body.ls #rot svg{stroke:var(--dk)}
+body.ls .card{color:var(--dk);box-shadow:0 0 0 3px #ffffff88,0 24px 48px #0008}body.ls .card h2,body.ls .card .big{text-shadow:0 3px 0 #ffffff90}
+body.ls .card .row{border-bottom-color:color-mix(in srgb,var(--dk) 18%,transparent)}body.ls .card .ghost{background:color-mix(in srgb,var(--dk) 14%,transparent);color:var(--dk)}
+body.ls .card .tg:not([aria-pressed=true]){background:color-mix(in srgb,var(--dk) 25%,transparent)}body.ls .card .rec{color:#d9480f}body.ls .card .th.unk{background:color-mix(in srgb,var(--dk) 22%,transparent)!important;color:color-mix(in srgb,var(--dk) 75%,transparent);text-shadow:none;filter:none}
+.th.dk{color:var(--dk);text-shadow:0 2px 0 #ffffff80}
 html{background-color:#1f6bff;overflow:hidden}body{min-height:100vh}
 @media (display-mode:standalone){html,body{height:100vh}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
@@ -319,7 +323,8 @@ function renderScore(bump){
   if(on){$('clab').textContent='STREAK';$('cx').textContent='x'+st.combo;cb.classList.toggle('hot',st.combo>=4);cb.style.fontSize=Math.min(30,18+st.combo*1.6)+'px'}
 }
 let curTh=null;
-function inkSet(t){const hx=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)/255),L=c=>{const v=hx(c).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]},mix=(a,b,k)=>'#'+hx(a).map((x,i)=>Math.round((x*(1-k)+hx(b)[i]*k)*255).toString(16).padStart(2,'0')).join(''),lt=c=>1.05/(L(c)+.05)<2.3,cl=document.body.classList;
+const hx=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)/255),Lum=c=>{const v=hx(c).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]},mix=(a,b,k)=>'#'+hx(a).map((x,i)=>Math.round((x*(1-k)+hx(b)[i]*k)*255).toString(16).padStart(2,'0')).join(''),lt=c=>1.05/(Lum(c)+.05)<2.3;
+function inkSet(t){const cl=document.body.classList;
   cl.toggle('lt',lt(t.g[0]));cl.toggle('lb',lt(mix(t.g[2],t.g[3],.4)));cl.toggle('ls',lt(mix(t.g[0],t.g[2],.5)));document.body.style.setProperty('--dk',t.tray.slice(0,7))}
 function applyTheme(id){
   const t=THEMES.find(x=>x.id===id)||THEMES[0];if(curTh===t.id)return;curTh=t.id;mStep=Math.ceil(mStep/8)*8;const bs=document.body.style;
@@ -335,7 +340,7 @@ function paintAll(){for(let i=0;i<64;i++)paint(i)}
 function renderOpt(){document.querySelectorAll('.tg').forEach(b=>b.setAttribute('aria-pressed',!!opt[b.dataset.k]));applyTheme((st&&st.th)||opt.theme)}
 function renderThemes(){
   $('thc').textContent='Discovered '+unlocked.length+' / '+THEMES.length;
-  $('ths').innerHTML=THEMES.map(t=>{const lk=!unlocked.includes(t.id);return lk?`<button class="th lock unk" disabled>???<small>Clear the board to find</small></button>`:`<button class="th${opt.theme===t.id?' sel':''}" data-id="${t.id}" style="background:linear-gradient(160deg,${t.g[0]},${t.g[2]},${t.g[3]})">${t.name}<small>${opt.theme===t.id?'Start world':'Tap to start here'}</small></button>`}).join('');
+  $('ths').innerHTML=THEMES.map(t=>{const lk=!unlocked.includes(t.id);return lk?`<button class="th lock unk" disabled>???<small>Clear the board to find</small></button>`:`<button class="th${opt.theme===t.id?' sel':''}${lt(mix(t.g[2],t.g[3],.3))?' dk':''}" data-id="${t.id}" style="background:linear-gradient(160deg,${t.g[0]},${t.g[2]},${t.g[3]});--dk:${t.tray.slice(0,7)}">${t.name}<small>${opt.theme===t.id?'Start world':'Tap to start here'}</small></button>`}).join('');
 }
 function renderStats(){
   const rows=[['Games played',stats.games],['Best score',Math.max(best,st.score)],['Average score',stats.games?Math.round(stats.total/stats.games):0],['Lines cleared',stats.lines],['Best streak','x'+stats.bestCombo],['Most lines at once',stats.bestLines]];
