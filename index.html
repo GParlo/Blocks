@@ -369,11 +369,20 @@ function solvable(b,ps){let nodes=0;
       for(let r=0;r<=N-sh.h;r++)for(let c=0;c<=N-sh.w;c++)if(fits(b,sh,r,c)&&go(applyP(b,sh,r,c)[0],rest))return true}
     return false};
   return go(b,ps)}
+const holes=b=>{let n=0;for(let i=0;i<64;i++)if(!b[i]){const r=i>>3,c=i&7;if((r==0||b[i-8])&&(r==7||b[i+8])&&(c==0||b[i-1])&&(c==7||b[i+1]))n++}return n};
+// how well a set of 3 fits the board: greedy placement in every order; rewards clears, punishes holes, fill and dead pieces
+function fitQ(b,t){let best=-1e9;
+  for(const o of [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]){let bb=b,q=0,ok=true;
+    for(const k of o){const sh=SH[t[k].s];let bv=-1e9,bt=null;
+      for(let r=0;r<=N-sh.h;r++)for(let c=0;c<=N-sh.w;c++)if(fits(bb,sh,r,c)){const [tt,n]=applyP(bb,sh,r,c),v=n*10-holes(tt)*3;if(v>bv){bv=v;bt=tt}}
+      if(!bt){ok=false;break}q+=bv;bb=bt}
+    q=ok?q-bb.filter(Boolean).length*.6:-500;if(q>best)best=q}
+  return best}
 function deal(){
   if(st.mode==='mirror'){st.ax=st.ax==='v'?'h':'v';MIR=st.ax}else MIR=null;const mw=st.mode==='mirror';
-  // difficulty grows with score; RESCUE grows with how crowded the board is (from 50% full to 78% full)
-  const d=Math.min(1,st.score/60000),filled=st.b.filter(v=>v).length,res=Math.max(0,Math.min(1,(filled/64-.5)/.28)),help=SH.map((s,i)=>i).filter(i=>clears(st.b,SH[i]));
-  const wt=SH.map(s=>{const n=s.c.length;return mw?(n<=2?2.6+.6*res:n<=4?1.2+.4*d:n<=5?.25+.3*d:.05+.15*d):n<=2?2.2-1.6*d+.6*res:n<=4?1.4+.2*res:(.45+1.7*d)*(1-.4*res)}),tot=wt.reduce((a,b)=>a+b,0);
+  // difficulty: a calm FLOW start (first 10K points), then a steady climb to full difficulty at 80K. RESCUE grows with how crowded the board is
+  const d=mw?Math.min(1,st.score/60000):Math.max(0,Math.min(1,(st.score-10000)/70000)),filled=st.b.filter(v=>v).length,res=Math.max(0,Math.min(1,(filled/64-.5)/.28)),help=SH.map((s,i)=>i).filter(i=>clears(st.b,SH[i]));
+  const wt=SH.map(s=>{const n=s.c.length;return mw?(n<=2?2.6+.6*res:n<=4?1.2+.4*d:n<=5?.25+.3*d:.05+.15*d):n<=2?2-1.3*d+.6*res:n<=4?1.5+.2*res:(n>=9?.08+1.1*d:.2+2*d)*(1-.4*res)}),tot=wt.reduce((a,b)=>a+b,0);
   const pick=()=>{let r=Math.random()*tot;for(let i=0;i<wt.length;i++){r-=wt[i];if(r<=0)return i}return 0};
   const gen=()=>{
     const t=[0,1,2].map(()=>{const p={s:pick(),k:rnd(COL.length)};if(help.length&&Math.random()<.55-.4*d)p.s=help[rnd(help.length)];return p});
@@ -386,6 +395,8 @@ function deal(){
     return t};
   // fair deal: on a busy board make sure there is SOME way to place all three (skilful play can get out)
   let t=gen();
+  // FLOW: look at a few possible sets and usually hand out the one that fits the board best (less often as it gets harder)
+  if(!mw){const cs=[t];for(let k=0;k<4;k++)cs.push(gen());if(Math.random()<.85*(1-d)**1.5){let bq=-1e9;cs.forEach(c=>{const q=fitQ(st.b,c);if(q>bq){bq=q;t=c}})}}
   if(mw?filled>=12:filled>=30&&Math.random()<.8){let tries=0;while(tries++<(mw?24:14)&&!solvable(st.b,t))t=gen()}
   // gems: now and then one block of a piece holds a gem
   const onB=st.gm.filter(Boolean).length;if(onB<2&&Math.random()<.22){const p=t[rnd(3)];p.gm=rnd(SH[p.s].c.length)}
