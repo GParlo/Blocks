@@ -1,4 +1,4 @@
-const C='blocks-v18';
+const C='blocks-v19';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.json','./apple-touch-icon.png'])));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 // network first; skip the HTTP cache for our own files so a new version shows up on the next launch

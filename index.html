@@ -170,6 +170,35 @@ body.fever .fvx{display:block}
 body.lt .lives{background:#ffffff59}
 .cta.ronen{background:linear-gradient(135deg,#ff5ca8,#9b5cff);color:#fff}
 .tagR{display:none;font:12px Bungee,sans-serif;background:linear-gradient(135deg,#ff5ca8,#9b5cff);color:#fff;border-radius:8px;padding:2px 7px;margin-left:6px}body.ronen .tagR{display:inline-block}
+.sheet{z-index:50}
+.splash{cursor:default;gap:26px;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+.modes{display:grid;gap:12px;width:min(88vw,380px)}
+.mcard{position:relative;display:flex;align-items:center;gap:14px;border:0;border-radius:22px;padding:14px 16px;background:#00000038;box-shadow:inset 0 0 0 2px #ffffff40,0 6px 0 #0003;color:#fff;text-align:left;cursor:pointer;font:15px "Lilita One",sans-serif;animation:cardup .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d)}
+@keyframes cardup{from{opacity:0;transform:translateY(30px)}}
+.mcard:active{transform:scale(.97)}
+.mcard .ic{flex:none;width:58px;height:58px;display:grid;place-items:center;position:relative}
+.mcard .tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.mcard .tt{font:24px/1.05 var(--fh),sans-serif}
+.mcard .sb{opacity:.85;font-size:14px}
+.mcard .bs{font:13px var(--fh),sans-serif;color:#ffe14d;margin-top:3px}
+.mcard .go{flex:none;font:14px var(--fh),sans-serif;background:#ffe14d;color:#3a0b5c;border-radius:12px;padding:8px 10px;box-shadow:0 3px 0 #0004;text-align:center;line-height:1.1}
+.mcard .go small{display:block;font:11px "Lilita One",sans-serif;opacity:.8}
+.mcard .nw{position:absolute;top:-8px;right:-6px;width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:#3a0b5c;display:grid;place-items:center;box-shadow:0 3px 0 #0004;cursor:pointer}
+.mcard .nw svg{width:16px;height:16px}
+.mcard.ronen{background:linear-gradient(135deg,#ff5ca855,#9b5cff55)}.mcard.mirror{background:linear-gradient(135deg,#7dfcff40,#ffffff26)}
+.hbtns{display:flex;gap:10px}
+.hb{border:0;border-radius:14px;padding:10px 14px;background:#ffffff2e;color:#fff;font:15px var(--fh),sans-serif;box-shadow:inset 0 -3px 0 #0003;cursor:pointer}
+body.ls .mcard{background:#ffffff5c;color:var(--dk);box-shadow:inset 0 0 0 2px #ffffff90,0 6px 0 #0002}body.ls .mcard .bs{color:#c2410c}body.ls .hb{background:#ffffff66;color:var(--dk)}
+body.home .gonly{display:none}
+.axp{display:none;gap:6px;align-items:center;margin-right:auto;margin-left:8px;background:#00000026;border-radius:20px;padding:5px 10px;font:13px var(--fh),sans-serif}
+.axp svg{width:20px;height:20px}.axp .nx{opacity:.6;font-size:11px;display:flex;align-items:center;gap:2px}.axp .nx svg{width:14px;height:14px}
+body.mirror .axp{display:flex}body.lt .axp{background:#ffffff59}
+.axl{display:none;position:absolute;z-index:3;pointer-events:none;border-radius:3px;background:#fff;box-shadow:0 0 10px #fff,0 0 22px #7dfcff;opacity:.75;transition:opacity .3s}
+body.mirror .axl{display:block}
+.axl.v{left:50%;top:6px;bottom:6px;width:3px;margin-left:-1.5px}.axl.h{top:50%;left:6px;right:6px;height:3px;margin-top:-1.5px}
+.axl.flip{animation:axf .55s cubic-bezier(.3,1.6,.5,1)}@keyframes axf{0%{transform:scale(0);opacity:0}60%{opacity:1}}
+.c.mir::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,#fff0 30%,#ffffffa0 50%,#fff0 70%) 0 0/250% 100%;animation:mshine .9s linear infinite}
+@keyframes mshine{from{background-position:120% 0}to{background-position:-120% 0}}
 /* iOS home-screen apps with a translucent status bar leave a strip at the bottom: stretch everything over it */
 body.lt .score{color:var(--dk);text-shadow:0 3px 0 #ffffff80,0 0 22px #fff8}
 body.lt .best{color:var(--dk);background:#ffffff59;text-shadow:none}body.lt .best svg{color:#e8a400;filter:none}
@@ -190,13 +219,13 @@ html{background-color:#1f6bff;overflow:hidden}body{min-height:100vh}
 <canvas id="bg"></canvas><div id="fl"></div>
 <header>
   <div class="best" aria-label="Best"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 3.5L12 4l4.5 7.5L21 8l-2 11H5z"/></svg><span id="best">0</span><span class="tagR">RONEN</span></div>
-  <div class="lives" id="lives" aria-label="Extra lives"></div>
+  <div class="lives" id="lives" aria-label="Extra lives"></div><div class="axp" id="axp" aria-label="Mirror axis"></div>
   <div class="btns"><button class="ib undo" id="undo" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><b id="ucnt">3</b></button><button class="ib" id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </header>
 <div class="score" id="score">0</div>
 <div class="pb" id="pb" aria-hidden="true"><i id="pbf"></i></div><div class="fvb" aria-hidden="true"><i id="fvbf"></i></div><div id="fev"></div>
 <div class="sp1"></div>
-<div class="wrap" id="wrap"><div id="board"></div><div class="fvx" aria-hidden="true">x2 FEVER</div></div>
+<div class="wrap" id="wrap"><div id="board"></div><div class="axl v" id="axl"></div><div class="fvx" aria-hidden="true">x2 FEVER</div></div>
 <div class="combo" id="combo"><span id="clab">STREAK</span><b id="cx">x2</b></div>
 <div id="tray"></div>
 <div class="sp2"></div>
@@ -206,8 +235,9 @@ html{background-color:#1f6bff;overflow:hidden}body{min-height:100vh}
 
 <div class="splash" id="splash">
   <div class="logo" id="logo"></div>
-  <div class="sbest" id="sbest"></div>
-  <div class="tap">Tap to play</div>
+  <div class="modes" id="modes"></div>
+  <div class="hbtns"><button class="hb" id="hTh">Worlds</button><button class="hb" id="hSt">Stats</button><button class="hb" id="hSet">Settings</button></div>
+</div>
 </div>
 
 <div class="sheet" id="sheet"><div class="card">
@@ -218,9 +248,8 @@ html{background-color:#1f6bff;overflow:hidden}body{min-height:100vh}
   <div class="row">Vibration<button class="tg" data-k="hap" aria-label="Vibration"></button></div>
   <p class="hint">On iPhone, vibration needs iOS 18 or later. Flip the silent switch off to hear sound.</p>
   <div class="two"><button class="cta ghost" id="openTh">Worlds</button><button class="cta ghost" id="openSt">Stats</button></div>
-  <div class="two"><button class="cta" id="newg">New game</button><button class="cta ronen" id="newr">Ronen mode</button></div>
-  <p class="hint">Ronen mode: 3 undos and 2 second chances per game. It keeps its own best score.</p>
-  <button class="cta ghost" data-close>Resume</button>
+  <div class="two gonly"><button class="cta" id="newg">New game</button><button class="cta ghost" id="homeb">Home</button></div>
+  <button class="cta ghost" data-close id="resb">Resume</button>
 </div></div>
 
 <div class="sheet" id="thSheet"><div class="card">
@@ -242,6 +271,7 @@ html{background-color:#1f6bff;overflow:hidden}body{min-height:100vh}
   <div class="big" id="final">0</div>
   <p id="rec"></p>
   <button class="cta" id="again">Play again</button>
+  <button class="cta ghost" id="goHome">Home</button>
 </div></div>
 <div class="sheet" id="rv"><div class="card">
   <h2>Out of moves!</h2>
@@ -300,14 +330,17 @@ const cells=[...bEl.children];
 /* ---------- game logic ---------- */
 const rnd=n=>Math.floor(Math.random()*n);
 const newPiece=()=>({s:rnd(SH.length),k:rnd(COL.length)});
-const fits=(b,sh,r,c)=>sh.c.every(([y,x])=>{const R=r+y,C=c+x;return R>=0&&C>=0&&R<N&&C<N&&!b[R*N+C]});
+// MIRROR mode: MIR is the current axis ('v' = left/right, 'h' = top/bottom), null in other modes
+let MIR=null;const mi=i=>MIR==='v'?(i&~7)|(7-(i&7)):(7-(i>>3))*8+(i&7);
+function cellsOf(sh,r,c){const a=sh.c.map(([y,x])=>(r+y)*N+c+x);if(!MIR)return a;const s=new Set(a);a.forEach(i=>s.add(mi(i)));return[...s]}
+const fits=(b,sh,r,c)=>sh.c.every(([y,x])=>{const R=r+y,C=c+x;return R>=0&&C>=0&&R<N&&C<N&&!b[R*N+C]})&&(!MIR||sh.c.every(([y,x])=>!b[mi((r+y)*N+c+x)]));
 const canFit=(b,sh)=>{for(let r=0;r<=N-sh.h;r++)for(let c=0;c<=N-sh.w;c++)if(fits(b,sh,r,c))return true;return false};
 function lines(b){const rows=[],cols=[];
   for(let i=0;i<N;i++){let r=true,c=true;for(let j=0;j<N;j++){if(!b[i*N+j])r=false;if(!b[j*N+i])c=false}if(r)rows.push(i);if(c)cols.push(i)}
   return{rows,cols}}
 const lineCells=({rows,cols})=>{const s=new Set();rows.forEach(r=>{for(let j=0;j<N;j++)s.add(r*N+j)});cols.forEach(c=>{for(let j=0;j<N;j++)s.add(j*N+c)});return s};
-function clears(b,sh){for(let r=0;r<=N-sh.h;r++)for(let c=0;c<=N-sh.w;c++)if(fits(b,sh,r,c)){const t=b.slice();sh.c.forEach(([y,x])=>t[(r+y)*N+c+x]=1);const L=lines(t);if(L.rows.length+L.cols.length)return true}return false}
-function applyP(b,sh,r,c){const t=b.slice();sh.c.forEach(([y,x])=>t[(r+y)*N+c+x]=1);const L=lines(t),n=L.rows.length+L.cols.length;if(n)lineCells(L).forEach(i=>t[i]=0);return[t,n]}
+function clears(b,sh){for(let r=0;r<=N-sh.h;r++)for(let c=0;c<=N-sh.w;c++)if(fits(b,sh,r,c)){const t=b.slice();cellsOf(sh,r,c).forEach(i=>t[i]=1);const L=lines(t);if(L.rows.length+L.cols.length)return true}return false}
+function applyP(b,sh,r,c){const t=b.slice();cellsOf(sh,r,c).forEach(i=>t[i]=1);const L=lines(t),n=L.rows.length+L.cols.length;if(n)lineCells(L).forEach(i=>t[i]=0);return[t,n]}
 // path to ALL CLEAR: complete every row (or every column) that holds blocks, by filling its gaps with
 // straight pieces (stacked gaps become rectangles). Returns the piece list, shortest orientation first.
 function cover(b,vert){
@@ -322,7 +355,7 @@ function cover(b,vert){
   return out;
 }
 function plan(b){const h=cover(b,false),v=cover(b,true);return h.length<=v.length?h:v}
-function clearsAll(b,sh){for(let r=0;r<=N-sh.h;r++)for(let c=0;c<=N-sh.w;c++)if(fits(b,sh,r,c)){const t=b.slice();sh.c.forEach(([y,x])=>t[(r+y)*N+c+x]=1);lineCells(lines(t)).forEach(i=>t[i]=0);if(t.every(v=>!v))return true}return false}
+function clearsAll(b,sh){for(let r=0;r<=N-sh.h;r++)for(let c=0;c<=N-sh.w;c++)if(fits(b,sh,r,c)){const t=b.slice();cellsOf(sh,r,c).forEach(i=>t[i]=1);lineCells(lines(t)).forEach(i=>t[i]=0);if(t.every(v=>!v))return true}return false}
 // can all three pieces be placed, in some order (lines clear along the way)? capped search
 function solvable(b,ps){let nodes=0;
   const go=(b,left)=>{if(!left.length)return true;if(++nodes>4000)return true;
@@ -331,31 +364,37 @@ function solvable(b,ps){let nodes=0;
     return false};
   return go(b,ps)}
 function deal(){
+  if(st.mode==='mirror'){st.ax=st.ax==='v'?'h':'v';MIR=st.ax}else MIR=null;const mw=st.mode==='mirror';
   // difficulty grows with score; RESCUE grows with how crowded the board is (from 50% full to 78% full)
   const d=Math.min(1,st.score/60000),filled=st.b.filter(v=>v).length,res=Math.max(0,Math.min(1,(filled/64-.5)/.28)),help=SH.map((s,i)=>i).filter(i=>clears(st.b,SH[i]));
-  const wt=SH.map(s=>{const n=s.c.length;return n<=2?2.2-1.6*d+.6*res:n<=4?1.4+.2*res:(.45+1.7*d)*(1-.4*res)}),tot=wt.reduce((a,b)=>a+b,0);
+  const wt=SH.map(s=>{const n=s.c.length;return mw?(n<=2?2.6+.6*res:n<=4?1.2+.4*d:n<=5?.25+.3*d:.05+.15*d):n<=2?2.2-1.6*d+.6*res:n<=4?1.4+.2*res:(.45+1.7*d)*(1-.4*res)}),tot=wt.reduce((a,b)=>a+b,0);
   const pick=()=>{let r=Math.random()*tot;for(let i=0;i<wt.length;i++){r-=wt[i];if(r<=0)return i}return 0};
   const gen=()=>{
     const t=[0,1,2].map(()=>{const p={s:pick(),k:rnd(COL.length)};if(help.length&&Math.random()<.55-.4*d)p.s=help[rnd(help.length)];return p});
     // in trouble: usually (not always) one piece that can clear a line right now
-    if(res>0&&help.length&&!t.some(p=>help.includes(p.s))&&Math.random()<.3+.3*res)t[rnd(3)].s=help[rnd(help.length)];
+    if((res>0||mw)&&help.length&&!t.some(p=>help.includes(p.s))&&Math.random()<(mw?.5+.4*res:.3+.3*res))t[rnd(3)].s=help[rnd(help.length)];
     // a path to ALL CLEAR: sometimes deal a set of pieces that can empty the whole board, if you place them right
-    if(filled&&filled<=40){const seq=plan(st.b),k=seq.length,chance=(k<=3?.8:k<=6?.45:0)*(1-.35*d);
+    if(!mw&&filled&&filled<=40){const seq=plan(st.b),k=seq.length,chance=(k<=3?.8:k<=6?.45:0)*(1-.35*d);
       if(k&&Math.random()<chance){const ks=[0,1,2].sort(()=>Math.random()-.5);seq.sort(()=>Math.random()-.5).slice(0,3).forEach((si,j)=>t[ks[j]].s=si)}}
     if(!t.some(p=>canFit(st.b,SH[p.s]))){const ok=SH.map((s,i)=>i).filter(i=>canFit(st.b,SH[i]));if(ok.length)t[rnd(3)].s=ok[rnd(ok.length)]}
     return t};
   // fair deal: on a busy board make sure there is SOME way to place all three (skilful play can get out)
   let t=gen();
-  if(filled>=30&&Math.random()<.8){let tries=0;while(tries++<14&&!solvable(st.b,t))t=gen()}
+  if(mw?filled>=12:filled>=30&&Math.random()<.8){let tries=0;while(tries++<(mw?24:14)&&!solvable(st.b,t))t=gen()}
   // gems: now and then one block of a piece holds a gem
   const onB=st.gm.filter(Boolean).length;if(onB<2&&Math.random()<.22){const p=t[rnd(3)];p.gm=rnd(SH[p.s].c.length)}
   st.t=t;
 }
-const BK=()=>st&&st.mode==='ronen'?RKEY:BKEY;let hist=[];
-function modeSync(){best=+ls.get(BK(),0)||0;document.body.classList.toggle('ronen',st.mode==='ronen');renderRonen()}
-function fresh(mode){st={b:Array(64).fill(0),gm:Array(64).fill(0),t:[],score:0,combo:0,since:0,over:false,nb:false,mode:mode||'classic',u:3,lv:2};hist=[];deal();save()}
-const save=()=>ls.set(KEY,st);
-function load(){const s=ls.get(KEY,null)||ls.get(OLD,null);if(s&&s.b&&s.b.length==64&&!s.over){st=s;if(!st.gm)st.gm=Array(64).fill(0);if(!st.mode)st.mode='classic';hist=ls.get(KEY+'-h',[]);modeSync();return}fresh();modeSync()}
+const MKEY='blocks-best-mirror',bestKey=m=>m==='ronen'?RKEY:m==='mirror'?MKEY:BKEY,BK=()=>bestKey(st?st.mode:'classic'),SK=m=>m==='classic'||!m?KEY:KEY+'-'+m;let hist=[];
+function modeSync(){best=+ls.get(BK(),0)||0;const cl=document.body.classList;cl.toggle('ronen',st.mode==='ronen');cl.toggle('mirror',st.mode==='mirror');MIR=st.mode==='mirror'?st.ax:null;renderRonen();renderMirror()}
+function fresh(mode){st={b:Array(64).fill(0),gm:Array(64).fill(0),t:[],score:0,combo:0,since:0,over:false,nb:false,mode:mode||'classic',u:3,lv:2,ax:'h'};hist=[];if(mode==='ronen')ls.set(KEY+'-h',[]);deal();save()}
+const save=()=>ls.set(SK(st.mode),st);
+function load(m){
+  // one-time: a Ronen game saved in the shared slot moves to its own slot
+  const s0=ls.get(KEY,null);if(s0&&s0.mode&&s0.mode!=='classic'){ls.set(SK(s0.mode),s0);ls.set(KEY,null)}
+  m=m||'classic';const s=ls.get(SK(m),null)||(m==='classic'?ls.get(OLD,null):null);
+  if(s&&s.b&&s.b.length==64&&!s.over){st=s;if(!st.gm)st.gm=Array(64).fill(0);st.mode=m;if(m==='mirror'&&!st.ax)st.ax='v';hist=m==='ronen'?ls.get(KEY+'-h',[]):[];modeSync();return}
+  fresh(m);modeSync()}
 
 /* ---------- rendering ---------- */
 function renderBoard(){cells.forEach((d,i)=>{const v=st.b[i];d.className=v?(st.gm[i]?'c t gm':'c t'):'c';v?d.style.setProperty('--k',COL[v-1]):d.style.removeProperty('--k')});nearHint()}
@@ -414,7 +453,7 @@ function renderThemes(){
   $('ths').innerHTML=THEMES.map(t=>{const lk=!unlocked.includes(t.id);return lk?`<button class="th lock unk" disabled>???<small>Clear the board to find</small></button>`:`<button class="th${opt.theme===t.id?' sel':''}${lt(mix(t.g[2],t.g[3],.3))?' dk':''}" data-id="${t.id}" style="background:linear-gradient(160deg,${t.g[0]},${t.g[2]},${t.g[3]});--dk:${t.tray.slice(0,7)}">${t.name}<small>${opt.theme===t.id?'Start world':'Tap to start here'}</small></button>`}).join('');
 }
 function renderStats(){
-  const rows=[['Games played',stats.games],['Best score',st.mode==='ronen'?(+ls.get(BKEY,0)||0):Math.max(best,st.score)],['Best Ronen',st.mode==='ronen'?Math.max(best,st.score):(+ls.get(RKEY,0)||0)],['Average score',stats.games?Math.round(stats.total/stats.games):0],['Lines cleared',stats.lines],['Best streak','x'+stats.bestCombo],['Most lines at once',stats.bestLines],['Gems collected',stats.gems||0]];
+  const rows=[['Games played',stats.games],...['classic','ronen','mirror'].map(m=>['Best '+MNAME[m],st.mode===m?Math.max(best,st.score):(+ls.get(bestKey(m),0)||0)]),['Average score',stats.games?Math.round(stats.total/stats.games):0],['Lines cleared',stats.lines],['Best streak','x'+stats.bestCombo],['Most lines at once',stats.bestLines],['Gems collected',stats.gems||0]];
   $('stats').innerHTML=rows.map(([k,v])=>`<div class="row">${k}<b>${typeof v==='number'?v.toLocaleString('en-US'):v}</b></div>`).join('');
 }
 
@@ -591,7 +630,8 @@ function unpreview(){pvSet.forEach(paint);pvSet=[]}
 function preview(p,r,c){
   unpreview();const sh=SH[p.s];if(r==null||!fits(st.b,sh,r,c))return false;
   const b=st.b.slice();sh.c.forEach(([y,x],j)=>{const i=(r+y)*N+c+x;b[i]=p.k+1;pvSet.push(i);cells[i].classList.add('pv');if(p.gm===j)cells[i].classList.add('gm');cells[i].style.setProperty('--k',COL[p.k])});
-  lineCells(lines(b)).forEach(i=>{pvSet.push(i);cells[i].classList.remove('pv','t','gm');cells[i].classList.add('hl');cells[i].style.setProperty('--k',COL[p.k])});
+  if(MIR){const o=new Set(sh.c.map(([y,x])=>(r+y)*N+c+x));cellsOf(sh,r,c).forEach(i=>{if(o.has(i))return;b[i]=p.k+1;pvSet.push(i);cells[i].classList.add('pv','mir');cells[i].style.setProperty('--k',COL[p.k])})}
+  lineCells(lines(b)).forEach(i=>{pvSet.push(i);cells[i].classList.remove('pv','t','gm','mir');cells[i].classList.add('hl');cells[i].style.setProperty('--k',COL[p.k])});
   return true;
 }
 // smart snap: exact spot, else the nearest free spot within one cell
@@ -606,16 +646,17 @@ let lastPlace=0,chain=0;
 function place(idx,r,c){
   if(st.mode==='ronen'){hist.push(JSON.stringify(st));if(hist.length>6)hist.shift();ls.set(KEY+'-h',hist)}
   const p=st.t[idx],sh=SH[p.s];
-  sh.c.forEach(([y,x],j)=>{const i=(r+y)*N+c+x;st.b[i]=p.k+1;if(p.gm===j)st.gm[i]=1});
-  let gain=sh.c.length*10;
+  const pc=cellsOf(sh,r,c);pc.forEach(i=>st.b[i]=p.k+1);sh.c.forEach(([y,x],j)=>{if(p.gm===j)st.gm[(r+y)*N+c+x]=1});
+  let gain=pc.length*10;
   const L=lines(st.b),n=L.rows.length+L.cols.length,set=lineCells(L);
-  renderBoard();sh.c.forEach(([y,x])=>cells[(r+y)*N+c+x].classList.add('land'));
+  renderBoard();pc.forEach(i=>cells[i].classList.add('land'));
   const {x0,y0,P,S}=pitch(),now=performance.now(),quick=lastPlace&&now-lastPlace<2000;
   chain=now-lastPlace<1500?Math.min(chain+1,10):0;lastPlace=now;sPlace(Math.pow(2,chain/12));
   if(quick){gain+=50;floatPts('QUICK +50',x0+(c+sh.w/2)*P,y0+(r+sh.h)*P+14,'q')}
   if(n){
     st.combo=st.combo>0?st.combo+1:1;
     const pts=100*n*(n+1)/2*st.combo;gain+=pts;
+    if(MIR){const A=MIR==='v'?L.cols:L.rows;if(A.some(x=>x<4&&A.includes(7-x))){gain+=pts;setTimeout(()=>floatPts('MIRROR x2',innerWidth/2,bEl.getBoundingClientRect().top+bEl.clientHeight*.3,'q'),250)}}
     stats.lines+=n;stats.bestLines=Math.max(stats.bestLines,n);stats.bestCombo=Math.max(stats.bestCombo,st.combo);ls.set(SKEY,stats);
     const pow=1+Math.min(1.2,(n-1)*.35+(st.combo-1)*.12);
     set.forEach(i=>{burst(x0+(i%N)*P+S/2,y0+Math.floor(i/N)*P+S/2,COL[(st.b[i]||1)-1],n>1?5:4,pow);cells[i].classList.add('clr')});
@@ -623,6 +664,7 @@ function place(idx,r,c){
     if(gems){gain+=500*gems;stats.gems=(stats.gems||0)+gems;ls.set(SKEY,stats);[1568,2093,2637,3136].forEach((f,j)=>tone(f,.25,.12+j*.05,'sine',.06))}
     set.forEach(i=>st.b[i]=0);
     let bonus=0;if(st.b.every(v=>!v)){bonus=3000*Math.max(1,st.combo);gain+=bonus}
+    if(st.mode==='mirror'&&!bonus&&st.b.filter(Boolean).length>=4&&st.b.every((v,i)=>!v===!st.b[(i&~7)|(7-(i&7))]&&!v===!st.b[(7-(i>>3))*8+(i&7)])){gain+=2000;setTimeout(()=>{bigWord('SYMMETRY!',5,'#c9f7ff',true);floatPts('+2,000',innerWidth/2,bEl.getBoundingClientRect().top+bEl.clientHeight*.66);[784,1047,1319,1047,1568].forEach((f,j)=>tone(f,.3,j*.07,'sine',.07))},450)}
     setTimeout(()=>set.forEach(i=>{if(!pvSet.includes(i))paint(i)}),210);
     floatPts('+'+pts.toLocaleString('en-US'),x0+(c+sh.w/2)*P,y0+(r+sh.h/2)*P);
     praise(n,st.combo);sClear(n,st.combo);buzz(Math.min(4,n+(st.combo>=3?1:0)));
@@ -635,7 +677,7 @@ function place(idx,r,c){
   if(feverOn())gain*=2;
   st.score+=gain;st.t[idx]=null;
   checkMilestones();
-  const refill=st.t.every(x=>!x);if(refill){deal();setTimeout(()=>tone(660,.12,0,'sine',.04,1.5),120)}
+  const refill=st.t.every(x=>!x);if(refill){deal();setTimeout(()=>tone(660,.12,0,'sine',.04,1.5),120);if(st.mode==='mirror')setTimeout(flipFx,n?500:150)}
   nearHint();renderScore(n>0);renderTray(refill);renderRonen();
   if(!st.t.some(x=>x&&canFit(st.b,SH[x.s]))){st.over=true;save();setTimeout(gameOver,n?650:300)}else save();
 }
@@ -695,10 +737,10 @@ function up(){
 window.addEventListener('pointermove',move,{passive:true});
 window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 const open=id=>{document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));$(id).classList.add('on')};
-$('menu').addEventListener('click',()=>{unlock();open('sheet')});
+$('menu').addEventListener('click',()=>{unlock();$('resb').textContent='Resume';open('sheet')});
 $('openTh').addEventListener('click',()=>{renderThemes();open('thSheet')});
 $('openSt').addEventListener('click',()=>{renderStats();open('stSheet')});
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{const sh=b.closest('.sheet');sh.classList.remove('on');if(sh.id!=='sheet')open('sheet')}));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{const sh=b.closest('.sheet');sh.classList.remove('on');if(sh.id!=='sheet'&&!document.body.classList.contains('home'))open('sheet')}));
 $('sheet').querySelector('[data-close]').addEventListener('click',()=>$('sheet').classList.remove('on'));
 $('ths').addEventListener('click',e=>{const b=e.target.closest('.th');if(!b||b.classList.contains('lock'))return;opt.theme=b.dataset.id;ls.set(OPT,opt);st.th=null;save();renderOpt();renderThemes();tone(880,.08,0,'sine',.06)});
 /* ---------- Ronen mode: undo and second chances ---------- */
@@ -722,20 +764,50 @@ function secondChance(){
 }
 $('undo').addEventListener('click',undo);$('rvu').addEventListener('click',undo);$('rvc').addEventListener('click',secondChance);
 $('rvg').addEventListener('click',()=>{$('rv').classList.remove('on');finalOver()});
-$('newg').addEventListener('click',()=>newGame(null,'classic'));$('newr').addEventListener('click',()=>newGame(null,'ronen'));
+$('newg').addEventListener('click',()=>newGame(null,st.mode));$('homeb').addEventListener('click',showHome);$('goHome').addEventListener('click',showHome);
 $('again').addEventListener('click',newGame);
 document.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;opt[k]=!opt[k];ls.set(OPT,opt);renderOpt();
   if(k==='snd')tone(660,.1);if(k==='voice')voice('great','Great');if(k==='hap')buzz(1);if(k==='music')setMusic()}));
 window.addEventListener('resize',()=>{size();bgTick();renderTray(false)});
 
-/* ---------- splash ---------- */
+/* ---------- home screen ---------- */
+const MNAME={classic:'Classic',ronen:'Ronen',mirror:'Mirror'},MSUB={classic:'The endless original',ronen:'3 undos · 2 second chances',mirror:'Every piece is reflected'};
+const ARR={v:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>',h:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M8 8l4-4 4 4M8 16l4 4 4-4"/></svg>'};
+function renderMirror(){if(!st||st.mode!=='mirror')return;const a=st.ax||'v',nx=a==='v'?'h':'v';$('axp').innerHTML=ARR[a]+'MIRROR<span class="nx">next '+ARR[nx]+'</span>';$('axl').className='axl '+a}
+function flipFx(){renderMirror();const l=$('axl');l.classList.remove('flip');void l.offsetWidth;l.classList.add('flip');noise(.25,1800,.08,0,'bandpass');tone(500,.25,0,'sine',.05,1.8)}
+function miniIcon(m){
+  const t=(r,c,k,cls)=>`<i class="${cls||''}" style="--k:${COL[k]};left:${c*13+3}px;top:${r*13+10}px;width:12px;height:12px"></i>`;
+  if(m==='classic')return '<div class="m" style="width:58px;height:58px">'+[[0,0,0],[1,0,0],[2,0,0],[2,1,0],[1,2,3],[2,2,3]].map(([r,c,k])=>t(r,c,k)).join('')+'</div>';
+  if(m==='ronen')return HEART.replace('<svg','<svg style="width:46px;height:46px;filter:drop-shadow(0 3px 0 #0004)"');
+  return '<div class="m" style="width:58px;height:58px">'+[[0,0],[1,0],[1,1],[2,0]].map(([r,c])=>t(r,c,2)).join('')+[[0,3.3],[1,3.3],[1,2.3],[2,3.3]].map(([r,c])=>t(r,c,2)).join('')+'<b style="position:absolute;left:31px;top:6px;width:2px;height:46px;background:#fff;box-shadow:0 0 8px #7dfcff;border-radius:2px"></b></div>';
+}
+function renderHome(){
+  $('modes').innerHTML=['classic','ronen','mirror'].map((m,k)=>{const s=ls.get(SK(m),null),cont=s&&!s.over&&s.score>0,b=(st&&st.mode===m)?Math.max(+ls.get(bestKey(m),0)||0,best):(+ls.get(bestKey(m),0)||0);
+    return `<button class="mcard ${m}" data-m="${m}" style="--d:${.15+k*.08}s"><span class="ic">${miniIcon(m)}</span><span class="tx"><span class="tt">${MNAME[m]}</span><span class="sb">${MSUB[m]}</span>${b?`<span class="bs">Best ${b.toLocaleString('en-US')}</span>`:''}</span><span class="go">${cont?'Continue<small>'+s.score.toLocaleString('en-US')+'</small>':'Play'}</span>${cont?`<span class="nw" data-new="${m}" role="button" aria-label="New game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>`:''}</button>`}).join('');
+}
+function showHome(){
+  if(feverOn()){clearTimeout(fevT);endFever()}if(st&&!st.over)save();
+  document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));renderHome();
+  $('splash').classList.remove('out');document.body.classList.add('home');
+}
+function startMode(m,isNew){
+  unlock();if(feverOn()){clearTimeout(fevT);endFever()}
+  opt.last=m;ls.set(OPT,opt);
+  if(isNew){if(st.mode===m)newGame(null,m);else{load(m);newGame(null,m)}}else if(st.mode!==m)load(m);
+  cancelAnimationFrame(cuRaf);shown=st.score;setScoreText(shown);
+  renderOpt();renderBoard();renderScore();renderTray(true);renderRonen();renderMirror();
+  $('splash').classList.add('out');document.body.classList.remove('home');
+  [523,659,784].forEach((f,j)=>tone(f,.2,j*.07,'triangle',.07));
+  if(!st.t.some(x=>x&&canFit(st.b,SH[x.s])))setTimeout(gameOver,300);
+}
 $('logo').innerHTML=[...'BLOCKS'].map((ch,i)=>`<span style="--k:${COL[[0,1,2,3,4,5][i]]};--d:${.1+i*.09}s">${ch}</span>`).join('');
-$('sbest').textContent=best?'Best '+best.toLocaleString('en-US'):'';
-$('splash').addEventListener('click',()=>{unlock();const s=$('splash');s.classList.add('out');setTimeout(()=>s.remove(),450);
-  [523,659,784].forEach((f,j)=>tone(f,.2,j*.07,'triangle',.07))},{once:true});
+$('modes').addEventListener('click',e=>{const n=e.target.closest('[data-new]');if(n){e.stopPropagation();startMode(n.dataset.new,true);return}const c=e.target.closest('.mcard');if(c)startMode(c.dataset.m,false)});
+$('hTh').addEventListener('click',()=>{unlock();renderThemes();open('thSheet')});
+$('hSt').addEventListener('click',()=>{unlock();renderStats();open('stSheet')});
+$('hSet').addEventListener('click',()=>{unlock();$('resb').textContent='Close';open('sheet')});
 
-size();load();renderBoard();renderScore();renderOpt();bgTick();
-requestAnimationFrame(()=>{renderTray(true);if(!st.t.some(x=>x&&canFit(st.b,SH[x.s])))gameOver()});
+size();load(opt.last||'classic');renderBoard();renderScore();renderOpt();bgTick();renderHome();document.body.classList.add('home');
+requestAnimationFrame(()=>renderTray(true));
 }
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})</script>
