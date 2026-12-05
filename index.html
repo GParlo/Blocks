@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Blocks">
 <meta name="theme-color" content="#ff3d7f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Inline&family=Fredoka:wght@700&family=Lilita+One&family=Titan+One&family=Chewy&family=Black+Ops+One&family=Righteous&family=Monoton&family=Press+Start+2P&family=Luckiest+Guy&family=Rye&family=Sniglet:wght@800&family=Cinzel+Decorative:wght@900&family=Audiowide&family=Baloo+2:wght@800&family=Teko:wght@600&family=Creepster&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Inline&family=Fredoka:wght@700&family=Lilita+One&family=Titan+One&family=Chewy&family=Black+Ops+One&family=Righteous&family=Monoton&family=Press+Start+2P&family=Luckiest+Guy&family=Rye&family=Sniglet:wght@800&family=Cinzel+Decorative:wght@900&family=Audiowide&family=Baloo+2:wght@800&family=Teko:wght@600&family=Creepster&family=Bangers&family=Kanit:wght@800&family=Russo+One&family=Nunito:wght@900&family=Silkscreen:wght@700&family=Pacifico&family=Shrikhand&family=Bowlby+One+SC&family=Permanent+Marker&family=Orbitron:wght@900&family=Alfa+Slab+One&family=Rubik+Glitch&display=swap" rel="stylesheet">
 <style>
 /* VOICE: loud, joyful arcade energy that rewards every move
    IDEA: glazed ceramic tiles set into a glowing tray over a living gradient sky
@@ -205,6 +205,8 @@ body.mirror .axl{display:block}
 .splash.intro .modes,.splash.intro .hbtns{pointer-events:none}
 .splash.ready .mcard{opacity:1;animation:cardup .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--d) + .35s)}
 .hbtns{opacity:0}.splash.ready .hbtns{opacity:1;animation:cardup .5s .8s cubic-bezier(.3,1.4,.5,1) both}
+body[data-ts=comic] :is(.c.t,.c.pv,.c.hl,.m i,.g i){border-radius:14%;background:linear-gradient(#ffffffd0,#ffffffd0) 18% 16%/30% 14% no-repeat,radial-gradient(circle,#0000002a 1.2px,#0000 1.6px) 0 0/6px 6px,var(--k);box-shadow:inset 0 0 0 2.5px #111,2px 2px 0 #111}
+body[data-ts=comic] .c{border-radius:14%}body[data-ts=comic] #board{border-radius:12px;box-shadow:0 0 0 4px #111,7px 8px 0 4px #111}
 /* iOS home-screen apps with a translucent status bar leave a strip at the bottom: stretch everything over it */
 body.lt .score{color:var(--dk);text-shadow:0 3px 0 #ffffff80,0 0 22px #fff8}
 body.lt .best{color:var(--dk);background:#ffffff59;text-shadow:none}body.lt .best svg{color:#e8a400;filter:none}
@@ -313,7 +315,19 @@ T('mint','Mint Soda',['#b8f2e6','#5ce1c6','#aed9e0','#2bb5a0'],'#0d3b3ad9','#fff
 T('storm','Storm',['#56708f','#1c2533','#3a4a5e','#0e141d'],'#0b0f16e6','#9ad0ff66','rain','#cfe8ff88','down',['#ff5a5f','#ffd166','#3ddc97','#4ea8de','#c77dff','#f28482','#90f1ef','#ff9f1c'],3.5),
 T('reef','Coral Reef',['#ff7f6e','#00b4a6','#ffb199','#006d77'],'#022f36e0','#ffb19988','bub','#ffffff77','up',['#ff6f59','#ffd166','#06d6a0','#118ab2','#ef476f','#7b2cbf','#f78c6b','#83e8e8']),
 T('rainbow','Rainbow',['#ff3b3b','#ffd23f','#3bceac','#7b2cbf'],'#1a1033d9','#ffffff88','star','#ffffff88','up',['#ff3b3b','#ff9f1c','#ffd23f','#3bceac','#2d7dd2','#7b2cbf','#ff5ca8','#7ae582']),
-T('pumpkin','Pumpkin Night',['#ff7b00','#3c096c','#ff9e00','#10002b'],'#10002be6','#ff7b00aa','leaf','#ff9e0066','down',['#ff7b00','#9d4edd','#ffd60a','#38b000','#ff006e','#ffba08','#e85d04','#c77dff'])];
+T('pumpkin','Pumpkin Night',['#ff7b00','#3c096c','#ff9e00','#10002b'],'#10002be6','#ff7b00aa','leaf','#ff9e0066','down',['#ff7b00','#9d4edd','#ffd60a','#38b000','#ff006e','#ffba08','#e85d04','#c77dff']),
+T('comic','Comic Pop',['#ffe14d','#ff9e1f','#ff4d6d','#3a86ff'],'#1a1a2ee6','#ffe14d88','star','#ffffff70','up',['#ff3b3b','#ffd23f','#3a86ff','#2ec4b6','#ff70a6','#8338ec','#70e000','#ff8500']),
+T('matcha','Matcha Garden',['#d8e9a8','#9bc472','#f1f7d6','#4e7d3a'],'#22341ae0','#d8e9a888','leaf','#ffffff80','down',['#7cb342','#c5e1a5','#e6c98a','#8d6e63','#f48fb1','#4db6ac','#fff59d','#a1887f'],.7),
+T('abyss','Deep Abyss',['#0a2a4a','#031326','#0b3d5c','#00060f'],'#000814e6','#00e5ff77','bub','#5ef2ff55','up',['#00e5ff','#7c4dff','#18ffff','#ff4081','#69f0ae','#40c4ff','#e040fb','#ffd740'],.6),
+T('clouds','Cloud Nine',['#a8d8ff','#d6ecff','#ffffff','#7fb8ff'],'#1d3d66d9','#ffffffaa','dot','#ffffffd0','up',['#ff8fa3','#ffd166','#7bdff2','#9b8cff','#80ed99','#ffb085','#5ec8ff','#f7aef8'],.6),
+T('arcade','Arcade',['#120024','#05000f','#1d0040','#000000'],'#000000e0','#00f0ffaa','sq','#00f0ff44','up',['#ff004d','#00e436','#29adff','#ffec27','#ff77a8','#ffa300','#83769c','#ffccaa'],1.4),
+T('beach','Sunrise Beach',['#ffcfa3','#ffa69e','#7ad3c8','#2a9d8f'],'#073b3ae0','#ffcfa388','dot','#ffffff90','up',['#ff6b6b','#ffd166','#06d6a0','#118ab2','#ff9a76','#c77dff','#f7e463','#4cc9f0'],.8),
+T('choco','Chocolate',['#8b5a3c','#5b3423','#c08457','#2e1810'],'#1e0f08e6','#e0a46e88','dot','#f5d0a966','down',['#ff5d8f','#ffd166','#7bdff2','#a3e635','#ff9f1c','#c084fc','#f4f1de','#e76f51'],.6),
+T('emerald','Emerald Cave',['#0f5132','#052e1c','#198754','#02140c'],'#02140ce6','#3dff9e77','spark','#9dffcf77','up',['#3dff9e','#00d4ff','#c3f73a','#ff5c8a','#ffd166','#b388ff','#2ec4b6','#f8f9fa'],.6),
+T('graffiti','Graffiti',['#8d99ae','#5c677d','#adb5bd','#2b2d42'],'#1b1d2ee6','#ff2e9388','sq','#ffffff40','up',['#ff2e93','#00f5d4','#fee440','#9b5de5','#f15bb5','#00bbf9','#ff7f11','#70e000']),
+T('nebula','Nebula',['#c2185b','#4a148c','#7b1fa2','#0d0221'],'#0d0221e6','#ff4fd877','spark','#ffffff99','up',['#ff4fd8','#7df9ff','#ffe066','#9d4edd','#ff6b6b','#4cc9f0','#b9fbc0','#f72585'],.5),
+T('autumn','Autumn',['#f4a259','#bc4b51','#e9c46a','#5b2333'],'#2d0f17e0','#f4a25988','leaf','#ffb703aa','down',['#e76f51','#f4a261','#e9c46a','#bc4749','#6a994e','#a7c957','#9c6644','#ffb703'],.9),
+T('toxic','Toxic',['#1b1f0a','#0a0c03','#2b3a0a','#000000'],'#050600e6','#a6ff00aa','ember','#a6ff0099','up',['#a6ff00','#00ff9d','#fff000','#ff00e6','#00e1ff','#7dff5c','#ff6b00','#d4ff00'],1.6)];
 const SHS=['X','XX','X|X','XXX','X|X|X','XXXX','X|X|X|X','XXXXX','X|X|X|X|X','XX|XX','XXX|XXX|XXX','XXX|XXX','XX|XX|XX',
 'XX|X.','XX|.X','X.|XX','.X|XX',
 'X.|X.|XX','.X|.X|XX','XX|X.|X.','XX|.X|.X','XXX|X..','XXX|..X','X..|XXX','..X|XXX',
@@ -397,7 +411,7 @@ function deal(){
   let t=gen();
   // FLOW: look at a few possible sets and usually hand out the one that fits the board best (less often as it gets harder)
   if(!mw){const cs=[t];for(let k=0;k<4;k++)cs.push(gen());if(Math.random()<.85*(1-d)**1.5){let bq=-1e9;cs.forEach(c=>{const q=fitQ(st.b,c);if(q>bq){bq=q;t=c}})}}
-  if(mw?filled>=12:filled>=30&&Math.random()<.8){let tries=0;while(tries++<(mw?24:14)&&!solvable(st.b,t))t=gen()}
+  if(mw?filled>=12:filled>=30&&Math.random()<.9){let tries=0;while(tries++<(mw?24:14)&&!solvable(st.b,t))t=gen()}
   // gems: now and then one block of a piece holds a gem
   const onB=st.gm.filter(Boolean).length;if(onB<2&&Math.random()<.22){const p=t[rnd(3)];p.gm=rnd(SH[p.s].c.length)}
   st.t=t;
@@ -447,7 +461,7 @@ function renderScore(bump){
   if(on){$('clab').textContent='STREAK';$('cx').textContent='x'+st.combo;cb.classList.toggle('hot',st.combo>=4);cb.style.fontSize=Math.min(30,18+st.combo*1.6)+'px'}
 }
 // per-world look: tile style, headline font, score scale, word width factor
-const WS={sunset:['ceramic','Bungee',1,.78],ocean:['glass','Titan One',1,.74],candy:['jelly','Chewy',1.12,.62],lava:['lava','Black Ops One',1,.8],aurora:['glass','Righteous',1.05,.7],neon:['neon','Monoton',.82,1],space:['pixel','Press Start 2P',.6,1.02],jungle:['wood','Luckiest Guy',1.05,.7],desert:['stone','Rye',.95,.82],ice:['glass','Fredoka',1.12,.62],sakura:['jelly','Sniglet',1.08,.66],gold:['metal','Cinzel Decorative',.82,.95],synth:['neon','Audiowide',.9,.86],mint:['jelly','Baloo 2',1.12,.62],storm:['metal','Teko',1.35,.45],reef:['jelly','Lilita One',1.08,.62],rainbow:['ceramic','Bungee Inline',1,.8],pumpkin:['lava','Creepster',1.15,.58]};
+const WS={sunset:['ceramic','Bungee',1,.78],ocean:['glass','Titan One',1,.74],candy:['jelly','Chewy',1.12,.62],lava:['lava','Black Ops One',1,.8],aurora:['glass','Righteous',1.05,.7],neon:['neon','Monoton',.82,1],space:['pixel','Press Start 2P',.6,1.02],jungle:['wood','Luckiest Guy',1.05,.7],desert:['stone','Rye',.95,.82],ice:['glass','Fredoka',1.12,.62],sakura:['jelly','Sniglet',1.08,.66],gold:['metal','Cinzel Decorative',.82,.95],synth:['neon','Audiowide',.9,.86],mint:['jelly','Baloo 2',1.12,.62],storm:['metal','Teko',1.35,.45],reef:['jelly','Lilita One',1.08,.62],rainbow:['ceramic','Bungee Inline',1,.8],pumpkin:['lava','Creepster',1.15,.58],comic:['comic','Bangers',1.12,.55],matcha:['stone','Kanit',1,.72],abyss:['glass','Russo One',.95,.78],clouds:['jelly','Nunito',1.05,.7],arcade:['pixel','Silkscreen',.85,.95],beach:['ceramic','Pacifico',.95,.72],choco:['jelly','Shrikhand',1,.75],emerald:['glass','Bowlby One SC',.9,.85],graffiti:['comic','Permanent Marker',1,.7],nebula:['neon','Orbitron',.85,.9],autumn:['wood','Alfa Slab One',.95,.8],toxic:['neon','Rubik Glitch',.9,.85]};
 let WFS=1,WWID=.78;
 let curTh=null;
 const hx=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)/255),Lum=c=>{const v=hx(c).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]},mix=(a,b,k)=>'#'+hx(a).map((x,i)=>Math.round((x*(1-k)+hx(b)[i]*k)*255).toString(16).padStart(2,'0')).join(''),lt=c=>1.05/(Lum(c)+.05)<2.3;
@@ -538,7 +552,19 @@ const MS={
  storm:{st:.32,p:PROGS('48min 44maj 46maj 43min'),pad:['sawtooth',.009,700],bass:['sawtooth',.05,'x.......'],arp:['sine',.016,1800,12,.4,[0,2,1,0,3,1,2,0],.5],dr:{k:'x.......',s:'',h:''},rumble:1},
  reef:{st:.25,p:PROGS('60maj 65maj 67maj 60maj'),pad:['sine',.014,1500],bass:['triangle',.06,'x..x..x.'],arp:['triangle',.026,3400,12,.85,[0,1,2,1,3,2,1,2],.16],dr:{k:'x..x....',s:'....x...',h:'..x...x.'}},
  rainbow:{st:.2,p:PROGS('67maj 62maj 64min 60maj'),pad:['triangle',.014,1800],bass:['triangle',.06,'x.x.x.x.'],arp:['square',.011,3000,12,.85,[0,1,2,3,2,1,2,3],.14],dr:{k:'x.x.x.x.',s:'..x...x.',h:'xxxxxxxx'}},
- pumpkin:{st:.3,p:PROGS('62min 58maj 57d7 62min'),pad:['triangle',.012,900],bass:['square',.03,'x..x..x.'],arp:['square',.011,1600,12,.7,[0,2,1,3,0,2,3,1],.28],dr:{k:'x...x...',s:'',h:'..x...x.'}}
+ pumpkin:{st:.3,p:PROGS('62min 58maj 57d7 62min'),pad:['triangle',.012,900],bass:['square',.03,'x..x..x.'],arp:['square',.011,1600,12,.7,[0,2,1,3,0,2,3,1],.28],dr:{k:'x...x...',s:'',h:'..x...x.'}},
+ comic:{st:.19,p:PROGS('60maj 65maj 67maj 65maj'),pad:['triangle',.012,1800],bass:['square',.03,'x.xxx.x.'],arp:['square',.012,3000,12,.85,[0,2,1,3,0,2,3,1],.14],dr:{k:'x..xx...',s:'..x...x.',h:'xxxxxxxx'}},
+ matcha:{st:.4,p:PROGS('62sus 57m7 59m7 55maj7'),pad:['sine',.022,1100],bass:['sine',.05,'x.......'],arp:['triangle',.02,2400,12,.5,[0,2,3,1,2,0,1,3],.7],dr:{k:'',s:'',h:''},tom:1},
+ abyss:{st:.55,p:PROGS('45m9 41maj7 43sus 40min'),pad:['sine',.03,700],bass:['sine',.06,'x.......'],arp:['sine',.014,3000,24,.25,[3,1,2,0,3,2,1,0],1.4],dr:{k:'',s:'',h:''},ping:1,rumble:1},
+ clouds:{st:.38,p:PROGS('65maj7 62m7 60maj7 67sus'),pad:['sine',.022,1700],bass:['sine',.045,'x...x...'],arp:['sine',.022,5000,24,.6,[0,1,2,3,2,1,0,3],.8],dr:{k:'',s:'',h:''}},
+ arcade:{st:.15,p:PROGS('57min 60maj 55maj 53maj'),pad:['square',.006,1400],bass:['square',.04,'x.x.x.x.'],arp:['square',.014,3600,12,.95,[0,1,2,3,2,1,0,1],.1],dr:{k:'x...x...',s:'..x...x.',h:'.x.x.x.x'}},
+ beach:{st:.27,p:PROGS('60maj 57min 65maj 67maj'),pad:['sine',.016,1500],bass:['triangle',.06,'x..x..x.'],arp:['triangle',.024,3200,12,.75,[0,2,1,3,2,0,3,1],.2],dr:{k:'x..x....',s:'....x...',h:'..x...x.'}},
+ choco:{st:.32,p:PROGS('62m7 67d7 60maj7 57m7'),pad:['triangle',.016,1200],bass:['triangle',.07,'x..x.x..'],arp:['triangle',.018,2000,12,.6,[0,2,1,3,0,1,2,3],.4],dr:{k:'x.....x.',s:'....x...',h:'x.x.x.x.'}},
+ emerald:{st:.42,p:PROGS('52m9 55maj7 50sus 48maj7'),pad:['sine',.024,1300],bass:['sine',.05,'x.......'],arp:['sine',.02,4500,24,.45,[0,3,1,2,3,0,2,1],1],dr:{k:'',s:'',h:''},ping:1},
+ graffiti:{st:.26,p:PROGS('57min 55maj 53maj 52min'),pad:['sawtooth',.006,900],bass:['square',.035,'x..x..x.'],arp:['square',.01,1800,12,.5,[0,2,0,1,3,2,0,1],.2],dr:{k:'x..x..x.',s:'....x...',h:'x.xxx.xx'}},
+ nebula:{st:.24,p:PROGS('57m9 53maj7 60maj7 55sus'),pad:['sawtooth',.009,1300],bass:['sawtooth',.04,'x.x.x.x.'],arp:['triangle',.016,3200,24,.7,[0,1,2,3,2,1,0,2],.35],dr:{k:'x...x...',s:'....x...',h:'.x.x.x.x'},ping:1},
+ autumn:{st:.34,p:PROGS('57min 53maj 55maj 52min'),pad:['triangle',.014,1000],bass:['triangle',.06,'x...x...'],arp:['triangle',.022,2200,12,.65,[0,1,2,1,3,2,1,0],.4],dr:{k:'x.......',s:'....x...',h:''}},
+ toxic:{st:.18,p:PROGS('53min 49maj 51maj 48min'),pad:['sawtooth',.008,800],bass:['sawtooth',.05,'xxoxxxox'],arp:['square',.012,2000,12,.7,[0,3,0,2,0,3,1,2],.15],dr:{k:'x.x.x.x.',s:'....x...',h:'xxxxxxxx'},rumble:1}
 };
 let mNext=0,mStep=0,mTimer=null;
 const mtof=m=>440*Math.pow(2,(m-69)/12);
