@@ -173,7 +173,7 @@ body.lt .lives{background:#ffffff59}
 .sheet{z-index:50}
 .splash{cursor:default;gap:26px;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
 .modes{display:grid;gap:12px;width:min(88vw,380px)}
-.mcard{position:relative;display:flex;align-items:center;gap:14px;border:0;border-radius:22px;padding:14px 16px;background:#00000038;box-shadow:inset 0 0 0 2px #ffffff40,0 6px 0 #0003;color:#fff;text-align:left;cursor:pointer;font:15px "Lilita One",sans-serif;animation:cardup .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d)}
+.mcard{opacity:0;position:relative;display:flex;align-items:center;gap:14px;border:0;border-radius:22px;padding:14px 16px;background:#00000038;box-shadow:inset 0 0 0 2px #ffffff40,0 6px 0 #0003;color:#fff;text-align:left;cursor:pointer;font:15px "Lilita One",sans-serif;}
 @keyframes cardup{from{opacity:0;transform:translateY(30px)}}
 .mcard:active{transform:scale(.97)}
 .mcard .ic{flex:none;width:58px;height:58px;display:grid;place-items:center;position:relative}
@@ -199,6 +199,12 @@ body.mirror .axl{display:block}
 .axl.flip{animation:axf .55s cubic-bezier(.3,1.6,.5,1)}@keyframes axf{0%{transform:scale(0);opacity:0}60%{opacity:1}}
 .c.mir::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,#fff0 30%,#ffffffa0 50%,#fff0 70%) 0 0/250% 100%;animation:mshine .9s linear infinite}
 @keyframes mshine{from{background-position:120% 0}to{background-position:-120% 0}}
+/* intro: blocks fall in the middle, wave, then glide up and the cards rise */
+.logo{position:relative;z-index:2;transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.splash.intro .logo{transform:translateY(var(--dy,0px))}
+.splash.intro .modes,.splash.intro .hbtns{pointer-events:none}
+.splash.ready .mcard{opacity:1;animation:cardup .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--d) + .35s)}
+.hbtns{opacity:0}.splash.ready .hbtns{opacity:1;animation:cardup .5s .8s cubic-bezier(.3,1.4,.5,1) both}
 /* iOS home-screen apps with a translucent status bar leave a strip at the bottom: stretch everything over it */
 body.lt .score{color:var(--dk);text-shadow:0 3px 0 #ffffff80,0 0 22px #fff8}
 body.lt .best{color:var(--dk);background:#ffffff59;text-shadow:none}body.lt .best svg{color:#e8a400;filter:none}
@@ -788,7 +794,7 @@ function renderHome(){
 function showHome(){
   if(feverOn()){clearTimeout(fevT);endFever()}if(st&&!st.over)save();
   document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));renderHome();
-  $('splash').classList.remove('out');document.body.classList.add('home');
+  $('splash').classList.remove('out','intro');$('splash').classList.add('ready');document.body.classList.add('home');
 }
 function startMode(m,isNew){
   unlock();if(feverOn()){clearTimeout(fevT);endFever()}
@@ -807,6 +813,9 @@ $('hSt').addEventListener('click',()=>{unlock();renderStats();open('stSheet')});
 $('hSet').addEventListener('click',()=>{unlock();$('resb').textContent='Close';open('sheet')});
 
 size();load(opt.last||'classic');renderBoard();renderScore();renderOpt();bgTick();renderHome();document.body.classList.add('home');
+{const sp=$('splash'),lg=$('logo');sp.classList.add('intro');const r=lg.getBoundingClientRect();lg.style.setProperty('--dy',(innerHeight/2-(r.top+r.height/2))+'px');
+  const done=()=>{if(!sp.classList.contains('intro'))return;sp.classList.remove('intro');sp.classList.add('ready')};
+  setTimeout(done,1550);sp.addEventListener('pointerdown',done)}
 requestAnimationFrame(()=>renderTray(true));
 }
 </script>
