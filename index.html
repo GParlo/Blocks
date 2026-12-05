@@ -323,18 +323,30 @@ function cover(b,vert){
 }
 function plan(b){const h=cover(b,false),v=cover(b,true);return h.length<=v.length?h:v}
 function clearsAll(b,sh){for(let r=0;r<=N-sh.h;r++)for(let c=0;c<=N-sh.w;c++)if(fits(b,sh,r,c)){const t=b.slice();sh.c.forEach(([y,x])=>t[(r+y)*N+c+x]=1);lineCells(lines(t)).forEach(i=>t[i]=0);if(t.every(v=>!v))return true}return false}
+// can all three pieces be placed, in some order (lines clear along the way)? capped search
+function solvable(b,ps){let nodes=0;
+  const go=(b,left)=>{if(!left.length)return true;if(++nodes>4000)return true;
+    for(let k=0;k<left.length;k++){const sh=SH[left[k].s],rest=left.filter((_,x)=>x!==k);
+      for(let r=0;r<=N-sh.h;r++)for(let c=0;c<=N-sh.w;c++)if(fits(b,sh,r,c)&&go(applyP(b,sh,r,c)[0],rest))return true}
+    return false};
+  return go(b,ps)}
 function deal(){
-  // smart dealing: each slot has a good chance to be a piece that can complete a line right now
-  const d=Math.min(1,st.score/60000),help=SH.map((s,i)=>i).filter(i=>clears(st.b,SH[i]));
-  // difficulty: early = small pieces and lots of help; later = bigger, awkward pieces and less help
-  const wt=SH.map(s=>{const n=s.c.length;return n<=2?2.2-1.6*d:n<=4?1.4:.45+1.7*d}),tot=wt.reduce((a,b)=>a+b,0);
+  // difficulty grows with score; RESCUE grows with how crowded the board is (from 50% full to 78% full)
+  const d=Math.min(1,st.score/60000),filled=st.b.filter(v=>v).length,res=Math.max(0,Math.min(1,(filled/64-.5)/.28)),help=SH.map((s,i)=>i).filter(i=>clears(st.b,SH[i]));
+  const wt=SH.map(s=>{const n=s.c.length;return n<=2?2.2-1.6*d+.6*res:n<=4?1.4+.2*res:(.45+1.7*d)*(1-.4*res)}),tot=wt.reduce((a,b)=>a+b,0);
   const pick=()=>{let r=Math.random()*tot;for(let i=0;i<wt.length;i++){r-=wt[i];if(r<=0)return i}return 0};
-  const t=[0,1,2].map(()=>{const p={s:pick(),k:rnd(COL.length)};if(help.length&&Math.random()<.55-.4*d)p.s=help[rnd(help.length)];return p});
-  const filled=st.b.filter(v=>v).length;
-  // a path to ALL CLEAR: sometimes deal a set of pieces that can empty the whole board, if you place them right
-  if(filled&&filled<=40){const seq=plan(st.b),k=seq.length,chance=(k<=3?.8:k<=6?.45:0)*(1-.35*d);
-    if(k&&Math.random()<chance){const ks=[0,1,2].sort(()=>Math.random()-.5);seq.sort(()=>Math.random()-.5).slice(0,3).forEach((si,j)=>t[ks[j]].s=si)}}
-  if(!t.some(p=>canFit(st.b,SH[p.s]))){const ok=SH.map((s,i)=>i).filter(i=>canFit(st.b,SH[i]));if(ok.length)t[rnd(3)].s=ok[rnd(ok.length)]}
+  const gen=()=>{
+    const t=[0,1,2].map(()=>{const p={s:pick(),k:rnd(COL.length)};if(help.length&&Math.random()<.55-.4*d)p.s=help[rnd(help.length)];return p});
+    // in trouble: usually (not always) one piece that can clear a line right now
+    if(res>0&&help.length&&!t.some(p=>help.includes(p.s))&&Math.random()<.3+.3*res)t[rnd(3)].s=help[rnd(help.length)];
+    // a path to ALL CLEAR: sometimes deal a set of pieces that can empty the whole board, if you place them right
+    if(filled&&filled<=40){const seq=plan(st.b),k=seq.length,chance=(k<=3?.8:k<=6?.45:0)*(1-.35*d);
+      if(k&&Math.random()<chance){const ks=[0,1,2].sort(()=>Math.random()-.5);seq.sort(()=>Math.random()-.5).slice(0,3).forEach((si,j)=>t[ks[j]].s=si)}}
+    if(!t.some(p=>canFit(st.b,SH[p.s]))){const ok=SH.map((s,i)=>i).filter(i=>canFit(st.b,SH[i]));if(ok.length)t[rnd(3)].s=ok[rnd(ok.length)]}
+    return t};
+  // fair deal: on a busy board make sure there is SOME way to place all three (skilful play can get out)
+  let t=gen();
+  if(filled>=30&&Math.random()<.8){let tries=0;while(tries++<14&&!solvable(st.b,t))t=gen()}
   // gems: now and then one block of a piece holds a gem
   const onB=st.gm.filter(Boolean).length;if(onB<2&&Math.random()<.22){const p=t[rnd(3)];p.gm=rnd(SH[p.s].c.length)}
   st.t=t;
@@ -726,6 +738,6 @@ size();load();renderBoard();renderScore();renderOpt();bgTick();
 requestAnimationFrame(()=>{renderTray(true);if(!st.t.some(x=>x&&canFit(st.b,SH[x.s])))gameOver()});
 }
 </script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})</script>
 </body>
 </html>
